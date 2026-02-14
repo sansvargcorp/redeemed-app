@@ -1,0 +1,2521 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="theme-color" content="#8B5CF6">
+    <meta name="description" content="Redeemed - A faith-based accountability app to help you break free from addiction. Track your progress, find encouragement in Scripture, and build lasting freedom.">
+    <meta name="keywords" content="addiction recovery, faith-based recovery, accountability app, porn addiction, Christian recovery, spiritual growth, freedom from addiction">
+    <meta name="author" content="SansVarg Corporation">
+    <title>Redeemed - Your Journey to Freedom</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+```
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+        scroll-behavior: smooth;
+    }
+
+    body {
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        background: #000000;
+        color: #FFFFFF;
+        min-height: 100vh;
+        overflow-x: hidden;
+        padding-bottom: 90px;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        transition: background-color 0.3s, color 0.3s;
+    }
+
+    body.light-mode {
+        background: #F5F5F5;
+        color: #1A1A1A;
+    }
+
+    body.light-mode .app {
+        background: #F5F5F5;
+    }
+
+    body.light-mode .header {
+        background: rgba(255, 255, 255, 0.98);
+        border-bottom-color: rgba(139, 92, 246, 0.2);
+    }
+
+    body.light-mode .streak-card,
+    body.light-mode .panic-btn,
+    body.light-mode .add-btn,
+    body.light-mode .modal-btn {
+        box-shadow: 0 8px 24px rgba(139, 92, 246, 0.3);
+    }
+
+    body.light-mode .checklist-item,
+    body.light-mode .stat-item,
+    body.light-mode .verse-card,
+    body.light-mode .reason-item {
+        background: rgba(139, 92, 246, 0.08);
+        border-color: rgba(139, 92, 246, 0.2);
+    }
+
+    body.light-mode .modal-content {
+        background: #FFFFFF;
+        border-color: rgba(139, 92, 246, 0.3);
+    }
+
+    /* Dark Mode Toggle */
+    .dark-mode-toggle {
+        position: absolute;
+        top: 16px;
+        left: 20px;
+        width: 50px;
+        height: 26px;
+        background: rgba(139, 92, 246, 0.2);
+        border-radius: 13px;
+        cursor: pointer;
+        border: 1px solid rgba(139, 92, 246, 0.3);
+        transition: all 0.3s;
+    }
+
+    .dark-mode-toggle::before {
+        content: '🌙';
+        position: absolute;
+        top: 2px;
+        left: 3px;
+        width: 20px;
+        height: 20px;
+        background: linear-gradient(135deg, #8B5CF6 0%, #7C3AED 100%);
+        border-radius: 50%;
+        transition: all 0.3s;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 12px;
+    }
+
+    body.light-mode .dark-mode-toggle {
+        background: rgba(251, 191, 36, 0.2);
+    }
+
+    body.light-mode .dark-mode-toggle::before {
+        content: '☀️';
+        transform: translateX(24px);
+        background: linear-gradient(135deg, #FBBF24 0%, #F59E0B 100%);
+    }
+
+    .app {
+        max-width: 428px;
+        margin: 0 auto;
+        background: #000000;
+        min-height: 100vh;
+    }
+
+    /* Header */
+    .header {
+        padding: 16px 20px;
+        background: rgba(13, 13, 13, 0.98);
+        backdrop-filter: blur(30px);
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        border-bottom: 1px solid rgba(139, 92, 246, 0.2);
+        box-shadow: 0 4px 24px rgba(139, 92, 246, 0.15);
+    }
+
+    .header-content {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .app-logo {
+        font-size: 22px;
+        font-weight: 900;
+        letter-spacing: -0.5px;
+        background: linear-gradient(135deg, #A78BFA 0%, #8B5CF6 50%, #7C3AED 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        filter: drop-shadow(0 0 8px rgba(139, 92, 246, 0.5));
+        animation: glow 3s ease-in-out infinite;
+    }
+
+    @keyframes glow {
+        0%, 100% { filter: drop-shadow(0 0 8px rgba(139, 92, 246, 0.5)); }
+        50% { filter: drop-shadow(0 0 16px rgba(139, 92, 246, 0.8)); }
+    }
+
+    .user-greeting {
+        font-size: 13px;
+        color: rgba(167, 139, 250, 0.8);
+        margin-top: 2px;
+        font-weight: 500;
+    }
+
+    .settings-btn {
+        width: 36px;
+        height: 36px;
+        border-radius: 10px;
+        background: rgba(139, 92, 246, 0.15);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: all 0.2s;
+        border: 1px solid rgba(139, 92, 246, 0.3);
+        box-shadow: 0 0 16px rgba(139, 92, 246, 0.2);
+    }
+
+    .settings-btn:active {
+        transform: scale(0.95);
+        background: rgba(139, 92, 246, 0.25);
+        box-shadow: 0 0 24px rgba(139, 92, 246, 0.4);
+    }
+
+    /* Streak Hero */
+    .streak-hero {
+        padding: 24px 20px 32px;
+        background: radial-gradient(ellipse at top, rgba(139, 92, 246, 0.25) 0%, rgba(13, 13, 13, 0) 70%);
+    }
+
+    .streak-card {
+        background: linear-gradient(135deg, #8B5CF6 0%, #7C3AED 50%, #6D28D9 100%);
+        border-radius: 24px;
+        padding: 48px 24px;
+        text-align: center;
+        box-shadow: 0 20px 60px rgba(139, 92, 246, 0.6), 
+                    0 0 80px rgba(139, 92, 246, 0.3),
+                    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+        position: relative;
+        overflow: hidden;
+        border: 1px solid rgba(167, 139, 250, 0.4);
+    }
+
+    .streak-card::before {
+        content: '';
+        position: absolute;
+        top: -100px;
+        right: -100px;
+        width: 300px;
+        height: 300px;
+        background: radial-gradient(circle, rgba(255, 255, 255, 0.2) 0%, transparent 70%);
+        animation: float 6s ease-in-out infinite;
+    }
+
+    .streak-card::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.1) 0%, transparent 50%);
+        animation: pulse-glow 4s ease-in-out infinite;
+    }
+
+    @keyframes pulse-glow {
+        0%, 100% { opacity: 0.5; }
+        50% { opacity: 1; }
+    }
+
+    @keyframes float {
+        0%, 100% { transform: translate(0, 0); }
+        50% { transform: translate(-20px, 20px); }
+    }
+
+    .streak-number {
+        font-size: 96px;
+        font-weight: 900;
+        line-height: 1;
+        margin-bottom: 12px;
+        position: relative;
+        letter-spacing: -3px;
+        text-shadow: 0 0 40px rgba(255, 255, 255, 0.5),
+                     0 4px 8px rgba(0, 0, 0, 0.3);
+    }
+
+    .streak-label {
+        font-size: 18px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 1.5px;
+        opacity: 0.95;
+        position: relative;
+    }
+
+    .time-since {
+        margin-top: 20px;
+        font-size: 15px;
+        font-weight: 500;
+        opacity: 0.85;
+        position: relative;
+    }
+
+    /* Stats Grid */
+    .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+        padding: 24px 20px;
+    }
+
+    .stat-item {
+        background: rgba(139, 92, 246, 0.05);
+        border: 1px solid rgba(139, 92, 246, 0.15);
+        border-radius: 16px;
+        padding: 20px 12px;
+        text-align: center;
+        transition: all 0.3s;
+        box-shadow: 0 0 16px rgba(139, 92, 246, 0.05);
+    }
+
+    .stat-item:active {
+        transform: scale(0.97);
+        background: rgba(139, 92, 246, 0.08);
+        box-shadow: 0 0 24px rgba(139, 92, 246, 0.15);
+    }
+
+    .stat-number {
+        font-size: 32px;
+        font-weight: 800;
+        background: linear-gradient(135deg, #A78BFA 0%, #8B5CF6 50%, #7C3AED 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        margin-bottom: 6px;
+        filter: drop-shadow(0 0 8px rgba(139, 92, 246, 0.4));
+    }
+
+    .stat-label {
+        font-size: 11px;
+        font-weight: 600;
+        color: rgba(167, 139, 250, 0.7);
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    /* Panic Button */
+    .panic-container {
+        padding: 0 20px 32px;
+    }
+
+    .panic-btn {
+        width: 100%;
+        background: linear-gradient(135deg, #EF4444 0%, #DC2626 50%, #B91C1C 100%);
+        border: none;
+        border-radius: 16px;
+        padding: 24px;
+        color: white;
+        font-size: 16px;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        cursor: pointer;
+        box-shadow: 0 12px 32px rgba(239, 68, 68, 0.5),
+                    0 0 40px rgba(239, 68, 68, 0.3);
+        transition: all 0.2s;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        border: 1px solid rgba(248, 113, 113, 0.4);
+        text-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+    }
+
+    .panic-btn:active {
+        transform: scale(0.98);
+        box-shadow: 0 8px 24px rgba(239, 68, 68, 0.6),
+                    0 0 60px rgba(239, 68, 68, 0.5);
+    }
+
+    /* Section */
+    .section {
+        padding: 0 20px 32px;
+    }
+
+    .section-header {
+        font-size: 20px;
+        font-weight: 800;
+        margin-bottom: 16px;
+        letter-spacing: -0.3px;
+        background: linear-gradient(135deg, #FFFFFF 0%, #A78BFA 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+
+    /* Checklist */
+    .checklist-item {
+        background: rgba(139, 92, 246, 0.05);
+        border: 1px solid rgba(139, 92, 246, 0.2);
+        border-radius: 14px;
+        padding: 16px;
+        margin-bottom: 10px;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        cursor: pointer;
+        transition: all 0.2s;
+        box-shadow: 0 0 16px rgba(139, 92, 246, 0.1);
+    }
+
+    .checklist-item:active {
+        transform: scale(0.98);
+        box-shadow: 0 0 24px rgba(139, 92, 246, 0.2);
+    }
+
+    .checklist-item.completed {
+        background: rgba(34, 197, 94, 0.1);
+        border-color: rgba(34, 197, 94, 0.4);
+        box-shadow: 0 0 20px rgba(34, 197, 94, 0.2);
+    }
+
+    .checkbox {
+        width: 24px;
+        height: 24px;
+        border: 2px solid rgba(167, 139, 250, 0.4);
+        border-radius: 50%;
+        flex-shrink: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.2s;
+        box-shadow: 0 0 8px rgba(139, 92, 246, 0.2);
+    }
+
+    .checklist-item.completed .checkbox {
+        background: linear-gradient(135deg, #22C55E 0%, #16A34A 100%);
+        border-color: #22C55E;
+        box-shadow: 0 0 16px rgba(34, 197, 94, 0.5);
+    }
+
+    .checkbox-icon {
+        font-size: 14px;
+        opacity: 0;
+        transition: opacity 0.2s;
+    }
+
+    .checklist-item.completed .checkbox-icon {
+        opacity: 1;
+    }
+
+    .checklist-label {
+        flex: 1;
+        font-size: 15px;
+        font-weight: 500;
+        color: rgba(255, 255, 255, 0.9);
+    }
+
+    .checklist-item.completed .checklist-label {
+        opacity: 0.5;
+    }
+
+    /* Verse Card */
+    .verse-card {
+        background: linear-gradient(135deg, rgba(139, 92, 246, 0.2) 0%, rgba(124, 58, 237, 0.15) 100%);
+        border: 1px solid rgba(139, 92, 246, 0.3);
+        border-radius: 20px;
+        padding: 28px;
+        box-shadow: 0 0 32px rgba(139, 92, 246, 0.2);
+    }
+
+    .verse-icon {
+        font-size: 28px;
+        margin-bottom: 16px;
+        filter: drop-shadow(0 0 8px rgba(139, 92, 246, 0.5));
+    }
+
+    .verse-text {
+        font-size: 16px;
+        line-height: 1.7;
+        font-weight: 500;
+        margin-bottom: 16px;
+        color: rgba(255, 255, 255, 0.95);
+    }
+
+    .verse-reference {
+        font-size: 13px;
+        font-weight: 700;
+        color: #A78BFA;
+        margin-bottom: 20px;
+        text-shadow: 0 0 8px rgba(167, 139, 250, 0.5);
+    }
+
+    .refresh-btn {
+        background: rgba(139, 92, 246, 0.2);
+        border: 1px solid rgba(139, 92, 246, 0.4);
+        border-radius: 10px;
+        padding: 10px 18px;
+        color: #A78BFA;
+        font-size: 13px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: all 0.2s;
+        box-shadow: 0 0 16px rgba(139, 92, 246, 0.2);
+    }
+
+    .refresh-btn:active {
+        transform: scale(0.95);
+        box-shadow: 0 0 24px rgba(139, 92, 246, 0.4);
+    }
+
+    /* Reasons */
+    .reason-item {
+        background: rgba(139, 92, 246, 0.05);
+        border: 1px solid rgba(139, 92, 246, 0.15);
+        border-radius: 14px;
+        padding: 18px;
+        margin-bottom: 12px;
+        font-size: 15px;
+        line-height: 1.6;
+        color: rgba(255, 255, 255, 0.9);
+        box-shadow: 0 0 16px rgba(139, 92, 246, 0.1);
+    }
+
+    .input-field {
+        width: 100%;
+        background: rgba(139, 92, 246, 0.05);
+        border: 1px solid rgba(139, 92, 246, 0.2);
+        border-radius: 12px;
+        padding: 16px;
+        color: white;
+        font-size: 15px;
+        font-family: 'Inter', sans-serif;
+        margin-bottom: 12px;
+        transition: all 0.2s;
+        box-shadow: 0 0 12px rgba(139, 92, 246, 0.1);
+    }
+
+    .input-field:focus {
+        outline: none;
+        border-color: #8B5CF6;
+        background: rgba(139, 92, 246, 0.1);
+        box-shadow: 0 0 24px rgba(139, 92, 246, 0.3);
+    }
+
+    .add-btn {
+        width: 100%;
+        background: linear-gradient(135deg, #8B5CF6 0%, #7C3AED 50%, #6D28D9 100%);
+        border: none;
+        border-radius: 12px;
+        padding: 16px;
+        color: white;
+        font-size: 15px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: all 0.2s;
+        box-shadow: 0 8px 24px rgba(139, 92, 246, 0.4),
+                    0 0 32px rgba(139, 92, 246, 0.2);
+        border: 1px solid rgba(167, 139, 250, 0.3);
+    }
+
+    .add-btn:active {
+        transform: scale(0.98);
+        box-shadow: 0 4px 16px rgba(139, 92, 246, 0.5),
+                    0 0 48px rgba(139, 92, 246, 0.4);
+    }
+
+    /* Donation */
+    .donation-card {
+        background: linear-gradient(135deg, #FCD34D 0%, #FBBF24 50%, #F59E0B 100%);
+        border-radius: 20px;
+        padding: 28px;
+        text-align: center;
+        color: #000;
+        margin-bottom: 32px;
+        box-shadow: 0 12px 40px rgba(251, 191, 36, 0.4),
+                    0 0 60px rgba(251, 191, 36, 0.2);
+        border: 1px solid rgba(252, 211, 77, 0.5);
+    }
+
+    .donation-title {
+        font-size: 20px;
+        font-weight: 800;
+        margin-bottom: 8px;
+        text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    }
+
+    .donation-subtitle {
+        font-size: 13px;
+        margin-bottom: 20px;
+        opacity: 0.85;
+    }
+
+    .donate-btn {
+        background: #000;
+        color: #FCD34D;
+        border: none;
+        border-radius: 12px;
+        padding: 14px 32px;
+        font-size: 15px;
+        font-weight: 700;
+        cursor: pointer;
+        text-decoration: none;
+        display: inline-block;
+        transition: all 0.2s;
+        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+        border: 1px solid rgba(252, 211, 77, 0.3);
+    }
+
+    .donate-btn:active {
+        transform: scale(0.97);
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+    }
+
+    /* Featured Donation Banner */
+    .featured-donation-banner {
+        background: linear-gradient(135deg, #FCD34D 0%, #FBBF24 50%, #F59E0B 100%);
+        border-radius: 24px;
+        padding: 32px 24px;
+        text-align: center;
+        color: #000;
+        box-shadow: 0 16px 48px rgba(251, 191, 36, 0.5),
+                    0 0 80px rgba(251, 191, 36, 0.3);
+        border: 2px solid rgba(252, 211, 77, 0.6);
+        position: relative;
+        overflow: hidden;
+        animation: bannerPulse 3s ease-in-out infinite;
+    }
+
+    @keyframes bannerPulse {
+        0%, 100% { 
+            box-shadow: 0 16px 48px rgba(251, 191, 36, 0.5),
+                        0 0 80px rgba(251, 191, 36, 0.3);
+        }
+        50% { 
+            box-shadow: 0 20px 60px rgba(251, 191, 36, 0.7),
+                        0 0 120px rgba(251, 191, 36, 0.5);
+        }
+    }
+
+    .featured-donation-banner::before {
+        content: '';
+        position: absolute;
+        top: -50%;
+        left: -50%;
+        width: 200%;
+        height: 200%;
+        background: radial-gradient(circle, rgba(255, 255, 255, 0.3) 0%, transparent 70%);
+        animation: shimmer 4s linear infinite;
+    }
+
+    @keyframes shimmer {
+        0% { transform: rotate(0deg); }
+        100% { transform: rotate(360deg); }
+    }
+
+    .donation-sparkle {
+        font-size: 40px;
+        margin-bottom: 12px;
+        position: relative;
+        animation: sparkle 2s ease-in-out infinite;
+        filter: drop-shadow(0 0 12px rgba(252, 211, 77, 0.8));
+    }
+
+    @keyframes sparkle {
+        0%, 100% { transform: scale(1) rotate(0deg); }
+        25% { transform: scale(1.1) rotate(-10deg); }
+        75% { transform: scale(1.1) rotate(10deg); }
+    }
+
+    .featured-donate-btn {
+        background: #000;
+        color: #FCD34D;
+        border: 2px solid rgba(252, 211, 77, 0.5);
+        border-radius: 16px;
+        padding: 18px 32px;
+        font-size: 17px;
+        font-weight: 800;
+        cursor: pointer;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        transition: all 0.3s;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+        position: relative;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    .featured-donate-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+    }
+
+    .featured-donate-btn:active {
+        transform: scale(0.98);
+    }
+
+    /* Bottom Nav */
+    .bottom-nav {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        background: rgba(13, 13, 13, 0.98);
+        backdrop-filter: blur(30px);
+        border-top: 1px solid rgba(139, 92, 246, 0.2);
+        padding: 12px 0 28px;
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        max-width: 428px;
+        margin: 0 auto;
+        box-shadow: 0 -4px 24px rgba(139, 92, 246, 0.1);
+    }
+
+    .nav-item {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 6px;
+        cursor: pointer;
+        color: rgba(167, 139, 250, 0.4);
+        transition: all 0.3s;
+        padding: 8px;
+        border-radius: 12px;
+        margin: 0 4px;
+    }
+
+    .nav-item.active {
+        color: #A78BFA;
+        background: rgba(139, 92, 246, 0.1);
+        box-shadow: 0 0 20px rgba(139, 92, 246, 0.2);
+    }
+
+    .nav-item:active {
+        transform: scale(0.95);
+    }
+
+    .nav-icon {
+        font-size: 24px;
+        filter: drop-shadow(0 0 8px rgba(139, 92, 246, 0.3));
+    }
+
+    .nav-label {
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.2px;
+    }
+
+    /* Pages */
+    .page {
+        display: none;
+    }
+
+    .page.active {
+        display: block;
+    }
+
+    /* Modal */
+    .modal {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(0, 0, 0, 0.97);
+        backdrop-filter: blur(10px);
+        z-index: 1000;
+        align-items: center;
+        justify-content: center;
+        animation: fadeIn 0.2s ease-out;
+    }
+
+    .modal.active {
+        display: flex;
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; }
+        to { opacity: 1; }
+    }
+
+    .modal-content {
+        background: linear-gradient(135deg, #1a1a1a 0%, #0d0d0d 100%);
+        border: 1px solid rgba(139, 92, 246, 0.3);
+        border-radius: 28px;
+        padding: 40px 32px;
+        max-width: 90%;
+        width: 360px;
+        text-align: center;
+        animation: modalSlideUp 0.3s ease-out;
+        box-shadow: 0 20px 60px rgba(139, 92, 246, 0.3),
+                    0 0 100px rgba(139, 92, 246, 0.2);
+    }
+
+    @keyframes modalSlideUp {
+        from {
+            transform: translateY(40px) scale(0.95);
+            opacity: 0;
+        }
+        to {
+            transform: translateY(0) scale(1);
+            opacity: 1;
+        }
+    }
+
+    .modal-icon {
+        font-size: 56px;
+        margin-bottom: 20px;
+        filter: drop-shadow(0 0 12px rgba(139, 92, 246, 0.6));
+        animation: iconFloat 3s ease-in-out infinite;
+    }
+
+    @keyframes iconFloat {
+        0%, 100% { transform: translateY(0px); }
+        50% { transform: translateY(-10px); }
+    }
+
+    .modal-title {
+        font-size: 24px;
+        font-weight: 800;
+        margin-bottom: 12px;
+        letter-spacing: -0.5px;
+        background: linear-gradient(135deg, #FFFFFF 0%, #A78BFA 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+
+    .modal-message {
+        font-size: 15px;
+        line-height: 1.6;
+        color: rgba(255, 255, 255, 0.8);
+        margin-bottom: 28px;
+    }
+
+    .modal-btn {
+        background: linear-gradient(135deg, #8B5CF6 0%, #7C3AED 50%, #6D28D9 100%);
+        border: none;
+        border-radius: 14px;
+        padding: 16px 40px;
+        color: white;
+        font-size: 16px;
+        font-weight: 700;
+        cursor: pointer;
+        width: 100%;
+        transition: all 0.2s;
+        box-shadow: 0 8px 24px rgba(139, 92, 246, 0.5),
+                    0 0 32px rgba(139, 92, 246, 0.3);
+        border: 1px solid rgba(167, 139, 250, 0.4);
+    }
+
+    .modal-btn:active {
+        transform: scale(0.98);
+        box-shadow: 0 4px 16px rgba(139, 92, 246, 0.6),
+                    0 0 48px rgba(139, 92, 246, 0.5);
+    }
+
+    /* Breathing Modal */
+    .breathing-circle {
+        width: 280px;
+        height: 280px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #8B5CF6 0%, #7C3AED 50%, #6D28D9 100%);
+        margin: 32px auto 24px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 28px;
+        font-weight: 700;
+        box-shadow: 0 0 60px rgba(139, 92, 246, 0.6),
+                    0 0 100px rgba(139, 92, 246, 0.4),
+                    inset 0 0 40px rgba(255, 255, 255, 0.1);
+        text-align: center;
+        padding: 30px;
+        border: 1px solid rgba(167, 139, 250, 0.4);
+    }
+
+    .breathing-circle span {
+        display: block;
+    }
+
+    .reflection-text {
+        min-height: 60px;
+        font-size: 15px;
+        line-height: 1.5;
+        color: rgba(255, 255, 255, 0.8);
+        text-align: center;
+        margin-bottom: 20px;
+        padding: 0 20px;
+        font-weight: 500;
+    }
+
+    .breathing-circle.breathe-in {
+        animation: breatheIn 4s ease-in-out infinite;
+    }
+
+    .breathing-circle.breathe-out {
+        animation: breatheOut 4s ease-in-out infinite;
+    }
+
+    @keyframes breatheIn {
+        0% { transform: scale(0.8); opacity: 0.6; }
+        50% { transform: scale(1.2); opacity: 1; }
+        100% { transform: scale(0.8); opacity: 0.6; }
+    }
+
+    @keyframes breatheOut {
+        0% { transform: scale(1.2); opacity: 1; }
+        50% { transform: scale(0.8); opacity: 0.6; }
+        100% { transform: scale(1.2); opacity: 1; }
+    }
+
+    .breath-counter {
+        font-size: 15px;
+        color: rgba(255, 255, 255, 0.6);
+        margin-bottom: 28px;
+    }
+
+    /* Floating Donation Reminder */
+    .floating-donation-badge {
+        position: fixed;
+        top: 80px;
+        right: 20px;
+        background: linear-gradient(135deg, #FBBF24 0%, #F59E0B 100%);
+        color: #000;
+        padding: 12px 20px;
+        border-radius: 50px;
+        font-size: 13px;
+        font-weight: 700;
+        box-shadow: 0 8px 32px rgba(251, 191, 36, 0.6),
+                    0 0 60px rgba(251, 191, 36, 0.4);
+        cursor: pointer;
+        z-index: 99;
+        border: 2px solid rgba(252, 211, 77, 0.6);
+        display: none;
+        align-items: center;
+        gap: 8px;
+        animation: floatBadge 3s ease-in-out infinite;
+        text-decoration: none;
+    }
+
+    @keyframes floatBadge {
+        0%, 100% { transform: translateY(0px); }
+        50% { transform: translateY(-10px); }
+    }
+
+    .floating-donation-badge:active {
+        transform: scale(0.95);
+    }
+
+    /* Toggle Switch */
+    .toggle-switch {
+        position: relative;
+        display: inline-block;
+        width: 50px;
+        height: 28px;
+    }
+
+    .toggle-switch input {
+        opacity: 0;
+        width: 0;
+        height: 0;
+    }
+
+    .toggle-slider {
+        position: absolute;
+        cursor: pointer;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(255, 255, 255, 0.2);
+        border-radius: 28px;
+        transition: all 0.3s;
+        border: 1px solid rgba(255, 255, 255, 0.3);
+    }
+
+    .toggle-slider:before {
+        position: absolute;
+        content: "";
+        height: 20px;
+        width: 20px;
+        left: 4px;
+        bottom: 3px;
+        background: white;
+        border-radius: 50%;
+        transition: all 0.3s;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+    }
+
+    input:checked + .toggle-slider {
+        background: linear-gradient(135deg, #8B5CF6 0%, #7C3AED 100%);
+        border-color: #8B5CF6;
+    }
+
+    input:checked + .toggle-slider:before {
+        transform: translateX(22px);
+    }
+</style>
+```
+
+</head>
+<body>
+    <div class="app">
+        <!-- Floating Donation Badge -->
+        <a href="https://paypal.me/sansvargscorp" target="_blank" class="floating-donation-badge" id="floatingDonation">
+            <span>💛</span>
+            <span>Support Us</span>
+        </a>
+
+```
+    <!-- Header -->
+    <div class="header">
+        <div class="header-content">
+            <div>
+                <div class="app-logo">REDEEMED</div>
+                <div class="user-greeting" id="userGreeting"></div>
+            </div>
+            <div style="display: flex; gap: 8px; align-items: center;">
+                <div class="settings-btn" onclick="toggleDarkMode()" id="darkModeBtn">🌙</div>
+                <div class="settings-btn" onclick="openSettings()">⚙️</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Home Page -->
+    <div class="page active" id="homePage">
+        <!-- Streak Hero -->
+        <div class="streak-hero">
+            <div class="streak-card">
+                <div class="streak-number" id="streakNumber">0</div>
+                <div class="streak-label">DAYS STRONG 🔥</div>
+                <div class="time-since" id="timeSince">Starting your journey</div>
+            </div>
+        </div>
+
+        <!-- Stats -->
+        <div class="stats-grid">
+            <div class="stat-item">
+                <div class="stat-number" id="totalDays">0</div>
+                <div class="stat-label">Total</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number" id="bestStreak">0</div>
+                <div class="stat-label">Best</div>
+            </div>
+            <div class="stat-item" onclick="shareProgress()" style="cursor: pointer;">
+                <div style="font-size: 24px; margin-bottom: 6px;">📤</div>
+                <div class="stat-label">Share</div>
+            </div>
+        </div>
+
+        <!-- Daily Affirmation -->
+        <div style="padding: 0 20px 24px;">
+        <!-- Panic Button -->
+        <div class="panic-container">
+            <button class="panic-btn" onclick="openPanicModal()">
+                <span>🆘</span>
+                <span>I NEED HELP NOW</span>
+            </button>
+            <button class="add-btn" onclick="scriptureBlast()" style="margin-top: 12px; background: linear-gradient(135deg, #3B82F6 0%, #2563EB 100%);">
+                ⚡ SCRIPTURE BLAST
+            </button>
+        </div>
+
+        <!-- Featured Donation Banner - Home -->
+        <div style="padding: 0 20px 32px;">
+            <div class="featured-donation-banner">
+                <div class="donation-sparkle">✨</div>
+                <div style="font-size: 22px; font-weight: 900; margin-bottom: 8px; text-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);">
+                    Keep Redeemed Free Forever
+                </div>
+                <div style="font-size: 14px; margin-bottom: 20px; opacity: 0.9; line-height: 1.5;">
+                    This app has helped thousands break free. Your donation keeps it 100% free for everyone who needs it.
+                </div>
+                <a href="https://paypal.me/sansvargscorp" target="_blank" class="featured-donate-btn">
+                    <span style="font-size: 20px;">💛</span>
+                    <span>Support Our Mission</span>
+                    <span style="font-size: 20px;">→</span>
+                </a>
+                <div style="font-size: 12px; margin-top: 12px; opacity: 0.8;">
+                    Every dollar helps someone find freedom 🙏
+                </div>
+            </div>
+        </div>
+
+        <!-- Daily Quote & Affirmation -->
+        <div class="section" style="padding-bottom: 16px;">
+            <div style="background: linear-gradient(135deg, rgba(59, 130, 246, 0.15) 0%, rgba(37, 99, 235, 0.1) 100%); border: 1px solid rgba(59, 130, 246, 0.3); border-radius: 20px; padding: 24px; margin-bottom: 16px; box-shadow: 0 0 32px rgba(59, 130, 246, 0.15);">
+                <div style="font-size: 14px; font-weight: 700; color: #60A5FA; margin-bottom: 12px; text-transform: uppercase; letter-spacing: 0.5px;">💪 Today's Affirmation</div>
+                <div style="font-size: 18px; font-weight: 600; line-height: 1.5; color: rgba(255, 255, 255, 0.95);" id="dailyAffirmation">
+                    I am free. I am strong. I am victorious.
+                </div>
+            </div>
+            
+            <div style="background: rgba(139, 92, 246, 0.05); border: 1px solid rgba(139, 92, 246, 0.15); border-radius: 16px; padding: 20px; box-shadow: 0 0 24px rgba(139, 92, 246, 0.1);">
+                <div style="font-size: 13px; font-weight: 700; color: #A78BFA; margin-bottom: 10px;">✨ Quote of the Day</div>
+                <div style="font-size: 15px; font-style: italic; line-height: 1.6; color: rgba(255, 255, 255, 0.85);" id="dailyQuote">
+                    "The greatest glory in living lies not in never falling, but in rising every time we fall."
+                </div>
+                <div style="font-size: 12px; color: rgba(255, 255, 255, 0.5); margin-top: 8px;" id="quoteAuthor">- Nelson Mandela</div>
+            </div>
+        </div>
+
+        <!-- Emergency Contacts -->
+        <div class="section" style="padding-bottom: 16px;">
+            <div class="section-header">Emergency Help</div>
+            <div style="display: grid; gap: 10px;">
+                <a href="tel:18006567788" style="background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.05); border-radius: 14px; padding: 16px; display: flex; align-items: center; gap: 12px; text-decoration: none; color: white;">
+                    <div style="font-size: 24px;">📞</div>
+                    <div>
+                        <div style="font-size: 15px; font-weight: 600;">Crisis Hotline</div>
+                        <div style="font-size: 13px; color: rgba(255, 255, 255, 0.6);">1-800-656-7788</div>
+                    </div>
+                </a>
+                <a href="https://www.covenanteyes.com" target="_blank" style="background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.05); border-radius: 14px; padding: 16px; display: flex; align-items: center; gap: 12px; text-decoration: none; color: white;">
+                    <div style="font-size: 24px;">🛡️</div>
+                    <div>
+                        <div style="font-size: 15px; font-weight: 600;">Get Accountability Software</div>
+                        <div style="font-size: 13px; color: rgba(255, 255, 255, 0.6);">Covenant Eyes</div>
+                    </div>
+                </a>
+            </div>
+        </div>
+
+        <!-- Daily Checklist -->
+        <div class="section">
+            <div class="section-header">Daily Checklist</div>
+            <div class="checklist-item" onclick="toggleCheckbox(this, 'prayer')">
+                <div class="checkbox">
+                    <span class="checkbox-icon">✓</span>
+                </div>
+                <div class="checklist-label">Morning Prayer & Meditation</div>
+            </div>
+            <div class="checklist-item" onclick="toggleCheckbox(this, 'bible')">
+                <div class="checkbox">
+                    <span class="checkbox-icon">✓</span>
+                </div>
+                <div class="checklist-label">Read Daily Scripture</div>
+            </div>
+            <div class="checklist-item" onclick="toggleCheckbox(this, 'exercise')">
+                <div class="checkbox">
+                    <span class="checkbox-icon">✓</span>
+                </div>
+                <div class="checklist-label">Physical Exercise</div>
+            </div>
+            <div class="checklist-item" onclick="toggleCheckbox(this, 'journal')">
+                <div class="checkbox">
+                    <span class="checkbox-icon">✓</span>
+                </div>
+                <div class="checklist-label">Journal Your Thoughts</div>
+            </div>
+            <div class="checklist-item" onclick="toggleCheckbox(this, 'gratitude')">
+                <div class="checkbox">
+                    <span class="checkbox-icon">✓</span>
+                </div>
+                <div class="checklist-label">Write 3 Things You're Grateful For</div>
+            </div>
+        </div>
+
+        <!-- Bible Verse -->
+        <div class="section">
+            <div class="section-header">Daily Encouragement</div>
+            <div class="verse-card">
+                <div class="verse-icon">✝️</div>
+                <div class="verse-text" id="verseText">
+                    "I can do all things through Christ who strengthens me."
+                </div>
+                <div class="verse-reference" id="verseRef">Philippians 4:13</div>
+                <button class="refresh-btn" onclick="loadNewVerse()">🔄 New Verse</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Reasons Page -->
+    <div class="page" id="reasonsPage">
+        <div class="section" style="padding-top: 24px;">
+            <div class="section-header">Why I'm Doing This</div>
+            <div id="reasonsList"></div>
+            <input type="text" class="input-field" id="reasonInput" placeholder="Why are you choosing freedom?">
+            <button class="add-btn" onclick="addReason()">+ Add Reason</button>
+            
+            <!-- Reasons Page Donation -->
+            <div style="margin-top: 32px; background: rgba(251, 191, 36, 0.1); border: 2px solid rgba(251, 191, 36, 0.3); border-radius: 16px; padding: 20px; text-align: center; box-shadow: 0 0 32px rgba(251, 191, 36, 0.2);">
+                <div style="font-size: 16px; font-weight: 700; margin-bottom: 8px; color: #FCD34D;">Help Others Find Freedom Too</div>
+                <div style="font-size: 13px; color: rgba(255, 255, 255, 0.7); margin-bottom: 16px;">Your donation keeps Redeemed free for everyone</div>
+                <a href="https://paypal.me/sansvargscorp" target="_blank" style="background: linear-gradient(135deg, #FBBF24 0%, #F59E0B 100%); color: #000; border: none; border-radius: 12px; padding: 12px 24px; font-size: 14px; font-weight: 700; text-decoration: none; display: inline-block; box-shadow: 0 4px 16px rgba(251, 191, 36, 0.4);">
+                    💛 Support Our Mission
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tools Page -->
+    <div class="page" id="toolsPage">
+        <div class="section" style="padding-top: 24px;">
+            <div class="section-header">Freedom Tools</div>
+            
+            <!-- Trigger Tracker -->
+            <div style="margin-bottom: 24px;">
+                <div style="font-size: 18px; font-weight: 700; margin-bottom: 12px; color: #A78BFA;">🎯 Trigger Tracker</div>
+                <div style="font-size: 14px; color: rgba(255, 255, 255, 0.7); margin-bottom: 12px;">Track what triggers your urges to find patterns</div>
+                <select class="input-field" id="triggerSelect" style="margin-bottom: 8px;">
+                    <option value="">Select a trigger...</option>
+                    <option value="Boredom">Boredom</option>
+                    <option value="Stress">Stress</option>
+                    <option value="Loneliness">Loneliness</option>
+                    <option value="Anger">Anger</option>
+                    <option value="Fatigue">Fatigue</option>
+                    <option value="Social Media">Social Media</option>
+                    <option value="Late Night">Late Night</option>
+                    <option value="Depression">Depression</option>
+                </select>
+                <button class="add-btn" onclick="logTrigger()">📝 Log Trigger</button>
+                <div id="triggerStats" style="margin-top: 12px; font-size: 13px; color: rgba(255, 255, 255, 0.6);"></div>
+            </div>
+
+            <!-- Prevention Plan -->
+            <div style="margin-bottom: 24px;">
+                <div style="font-size: 18px; font-weight: 700; margin-bottom: 12px; color: #A78BFA;">🛡️ Prevention Plan</div>
+                <div style="font-size: 14px; color: rgba(255, 255, 255, 0.7); margin-bottom: 12px;">When tempted, I will...</div>
+                <div id="preventionList"></div>
+                <input type="text" class="input-field" id="preventionInput" placeholder="e.g., Do 20 pushups">
+                <button class="add-btn" onclick="addPreventionStep()">+ Add Action Step</button>
+            </div>
+
+            <!-- Gratitude Journal -->
+            <div style="margin-bottom: 24px;">
+                <div style="font-size: 18px; font-weight: 700; margin-bottom: 12px; color: #A78BFA;">🙏 Gratitude Journal</div>
+                <div style="font-size: 14px; color: rgba(255, 255, 255, 0.7); margin-bottom: 12px;">3 things I'm grateful for today</div>
+                <div id="gratitudeToday"></div>
+                <input type="text" class="input-field" id="gratitudeInput" placeholder="I'm grateful for...">
+                <button class="add-btn" onclick="addGratitude()">✨ Add Gratitude</button>
+            </div>
+
+            <!-- Scripture Memory -->
+            <div style="margin-bottom: 24px;">
+                <div style="font-size: 18px; font-weight: 700; margin-bottom: 12px; color: #A78BFA;">📖 Scripture Memory</div>
+                <div style="font-size: 14px; color: rgba(255, 255, 255, 0.7); margin-bottom: 12px;">Practice memorizing key verses</div>
+                <button class="add-btn" onclick="startScriptureQuiz()">🎯 Start Memory Quiz</button>
+            </div>
+
+            <!-- Weekly Report -->
+            <div>
+                <div style="font-size: 18px; font-weight: 700; margin-bottom: 12px; color: #A78BFA;">📄 Weekly Report</div>
+                <div style="font-size: 14px; color: rgba(255, 255, 255, 0.7); margin-bottom: 12px;">Generate a summary of your week</div>
+                <button class="add-btn" onclick="generateWeeklyReport()">📊 Generate Report</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Progress Page -->
+    <div class="page" id="progressPage">
+        <div class="section" style="padding-top: 24px;">
+            <div class="section-header">Your Progress</div>
+            
+            <!-- Urge Log -->
+            <div style="background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.05); border-radius: 16px; padding: 20px; margin-bottom: 20px;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+                    <div style="font-size: 16px; font-weight: 700;">Urges Resisted Today</div>
+                    <div style="font-size: 28px; font-weight: 800; background: linear-gradient(135deg, #10B981 0%, #059669 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent;" id="urgeCount">0</div>
+                </div>
+                <button class="add-btn" onclick="logUrge()" style="margin-bottom: 10px;">✅ I Resisted an Urge</button>
+                <div style="font-size: 13px; color: rgba(255, 255, 255, 0.5); text-align: center;">Track every victory - they add up!</div>
+            </div>
+
+            <!-- Progress Donation Banner -->
+            <div style="background: linear-gradient(135deg, #FCD34D 0%, #FBBF24 50%, #F59E0B 100%); border-radius: 20px; padding: 24px; margin-bottom: 20px; text-align: center; color: #000; box-shadow: 0 12px 40px rgba(251, 191, 36, 0.4); border: 2px solid rgba(252, 211, 77, 0.6);">
+                <div style="font-size: 18px; font-weight: 800; margin-bottom: 8px;">💛 Love Redeemed?</div>
+                <div style="font-size: 13px; margin-bottom: 16px; opacity: 0.9;">Help us keep it free for everyone</div>
+                <a href="https://paypal.me/sansvargscorp" target="_blank" style="background: #000; color: #FCD34D; border: none; border-radius: 12px; padding: 12px 24px; font-size: 14px; font-weight: 700; text-decoration: none; display: inline-block;">
+                    Donate Now
+                </a>
+            </div>
+
+            <!-- Milestones -->
+            <div style="margin-bottom: 20px;">
+                <div style="font-size: 16px; font-weight: 700; margin-bottom: 12px;">Milestones</div>
+                <div id="milestonesList"></div>
+            </div>
+
+            <!-- Reset Streak -->
+            <div style="background: rgba(239, 68, 68, 0.1); border: 1px solid rgba(239, 68, 68, 0.3); border-radius: 16px; padding: 20px;">
+                <div style="font-size: 16px; font-weight: 700; margin-bottom: 8px; color: #EF4444;">Relapsed?</div>
+                <div style="font-size: 14px; color: rgba(255, 255, 255, 0.7); margin-bottom: 16px; line-height: 1.6;">
+                    Don't give up. Reset and start again. God's mercies are new every morning.
+                </div>
+                <button class="add-btn" onclick="confirmReset()" style="background: linear-gradient(135deg, #EF4444 0%, #DC2626 100%);">
+                    Reset Streak
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Support Page -->
+    <div class="page" id="supportPage">
+        <div class="section" style="padding-top: 24px;">
+            <div class="section-header">Support This Mission</div>
+            <div class="donation-card">
+                <div class="donation-title">💛 Help Us Help Others</div>
+                <div class="donation-subtitle">100% Free Forever • Your support keeps it that way</div>
+                <a href="https://paypal.me/sansvargscorp" target="_blank" class="donate-btn">
+                    Donate via PayPal
+                </a>
+            </div>
+            <div style="color: rgba(255, 255, 255, 0.6); font-size: 14px; line-height: 1.7; margin-bottom: 24px;">
+                <p style="margin-bottom: 16px;">
+                    <strong style="color: white;">Our Mission:</strong> Free tools for anyone struggling with addiction.
+                </p>
+                <p style="margin-bottom: 12px;">Your donations help us:</p>
+                <ul style="margin-left: 20px;">
+                    <li style="margin-bottom: 8px;">Keep the app 100% free</li>
+                    <li style="margin-bottom: 8px;">Add community-requested features</li>
+                    <li style="margin-bottom: 8px;">Provide 24/7 support</li>
+                    <li style="margin-bottom: 8px;">Reach more people in need</li>
+                </ul>
+            </div>
+
+            <!-- Contact Section -->
+            <div style="background: rgba(139, 92, 246, 0.05); border: 1px solid rgba(139, 92, 246, 0.2); border-radius: 16px; padding: 20px; margin-bottom: 24px; box-shadow: 0 0 24px rgba(139, 92, 246, 0.1);">
+                <div style="font-size: 16px; font-weight: 700; margin-bottom: 12px; color: #A78BFA;">Get In Touch</div>
+                <p style="font-size: 14px; color: rgba(255, 255, 255, 0.7); margin-bottom: 12px; line-height: 1.6;">
+                    Have questions, feedback, or need support? We're here to help.
+                </p>
+                <a href="/cdn-cgi/l/email-protection#4c2f233e3c233e2d382523223f2d223f3a2d3e2b0c2b212d2520622f2321" style="display: flex; align-items: center; gap: 10px; padding: 12px; background: rgba(139, 92, 246, 0.1); border: 1px solid rgba(139, 92, 246, 0.3); border-radius: 12px; text-decoration: none; color: #A78BFA; font-weight: 600; font-size: 14px; box-shadow: 0 0 16px rgba(139, 92, 246, 0.1);">
+                    <span style="font-size: 20px;">✉️</span>
+                    <span><span class="__cf_email__" data-cfemail="44272b36342b3625302d2b2a37252a3732253623042329252d286a272b29">[email&#160;protected]</span></span>
+                </a>
+            </div>
+
+            <!-- About Section -->
+            <div style="text-align: center; padding: 24px 0;">
+                <div style="font-size: 18px; font-weight: 800; margin-bottom: 8px; background: linear-gradient(135deg, #A78BFA 0%, #8B5CF6 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; filter: drop-shadow(0 0 8px rgba(139, 92, 246, 0.5));">
+                    Founded by SansVarg Corporation
+                </div>
+                <div style="font-size: 13px; color: rgba(255, 255, 255, 0.5); margin-bottom: 16px;">
+                    Building tools for freedom and transformation
+                </div>
+                <div style="font-size: 12px; color: rgba(255, 255, 255, 0.4);">
+                    © 2025 SansVarg Corporation. All rights reserved.
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bottom Nav -->
+    <div class="bottom-nav">
+        <div class="nav-item active" onclick="switchPage('home')">
+            <div class="nav-icon">🏠</div>
+            <div class="nav-label">Home</div>
+        </div>
+        <div class="nav-item" onclick="switchPage('progress')">
+            <div class="nav-icon">📊</div>
+            <div class="nav-label">Progress</div>
+        </div>
+        <div class="nav-item" onclick="switchPage('tools')">
+            <div class="nav-icon">🛠️</div>
+            <div class="nav-label">Tools</div>
+        </div>
+        <div class="nav-item" onclick="switchPage('support')">
+            <div class="nav-icon">💛</div>
+            <div class="nav-label">Support</div>
+        </div>
+    </div>
+</div>
+
+<!-- Panic Modal -->
+<div class="modal" id="panicModal">
+    <div class="modal-content">
+        <div class="modal-icon">✨</div>
+        <div class="modal-title">You Are Stronger</div>
+        <div class="modal-message" id="panicMessage">Embrace this pause</div>
+        <button class="modal-btn" onclick="startBreathing()">Start Breathing Exercise</button>
+    </div>
+</div>
+
+<!-- Breathing Modal -->
+<div class="modal" id="breathingModal">
+    <div class="modal-content">
+        <div class="modal-icon">🧘</div>
+        <div class="modal-title">Breathe & Reflect</div>
+        <div class="breathing-circle breathe-in" id="breathCircle">
+            <span id="breathText">Breathe In</span>
+        </div>
+        <div class="reflection-text" id="reflectionText">Porn is a drug that rewires your brain</div>
+        <div class="breath-counter" id="breathCounter">Breath 1 of 10</div>
+        <button class="modal-btn" onclick="closeBreathing()">I Feel Better</button>
+    </div>
+</div>
+
+<!-- Scripture Blast Modal -->
+<div class="modal" id="scriptureBlastModal">
+    <div class="modal-content">
+        <div class="modal-icon">⚡</div>
+        <div class="modal-title">TRUTH BOMB</div>
+        <div style="background: rgba(139, 92, 246, 0.2); border-radius: 16px; padding: 24px; margin: 20px 0; min-height: 120px; display: flex; align-items: center; justify-content: center;">
+            <div style="font-size: 17px; line-height: 1.6; font-weight: 600; text-align: center;" id="scriptureBlastText">
+                "Flee from sexual immorality."
+            </div>
+        </div>
+        <div style="font-size: 14px; font-weight: 700; color: #8B5CF6; margin-bottom: 20px;" id="scriptureBlastRef">1 Corinthians 6:18</div>
+        <button class="modal-btn" onclick="nextScripture()">⚡ NEXT TRUTH</button>
+        <button class="modal-btn" onclick="closeScriptureBlast()" style="background: rgba(255, 255, 255, 0.1); margin-top: 10px;">Done</button>
+    </div>
+</div>
+
+<!-- Reset Confirmation Modal -->
+<div class="modal" id="resetModal">
+    <div class="modal-content">
+        <div class="modal-icon">🔄</div>
+        <div class="modal-title">Reset Your Streak?</div>
+        <div class="modal-message">God's mercies are new every morning. Don't give up - get back up and keep fighting.</div>
+        <textarea class="input-field" id="resetReflection" placeholder="What led to this? (Optional reflection)" style="height: 80px; margin-bottom: 16px; resize: none;"></textarea>
+        <button class="modal-btn" onclick="executeReset()" style="background: linear-gradient(135deg, #EF4444 0%, #DC2626 100%);">Yes, Reset Streak</button>
+        <button class="modal-btn" onclick="closeResetModal()" style="background: rgba(255, 255, 255, 0.1); margin-top: 10px;">Cancel</button>
+    </div>
+</div>
+
+<!-- Settings Modal -->
+<div class="modal" id="settingsModal">
+    <div class="modal-content" style="max-width: 400px;">
+        <div class="modal-icon">⚙️</div>
+        <div class="modal-title">Settings</div>
+        
+        <div style="text-align: left; margin: 24px 0;">
+            <!-- Dark Mode -->
+            <div style="display: flex; justify-content: space-between; align-items: center; padding: 16px; background: rgba(139, 92, 246, 0.05); border: 1px solid rgba(139, 92, 246, 0.15); border-radius: 12px; margin-bottom: 12px;">
+                <div>
+                    <div style="font-weight: 700; margin-bottom: 4px;">🌙 Dark Mode</div>
+                    <div style="font-size: 13px; color: rgba(255, 255, 255, 0.6);">Toggle dark/light theme</div>
+                </div>
+                <label class="toggle-switch">
+                    <input type="checkbox" id="darkModeToggle" onchange="toggleDarkModeFromSettings()">
+                    <span class="toggle-slider"></span>
+                </label>
+            </div>
+
+            <!-- Sound Effects -->
+            <div style="display: flex; justify-content: space-between; align-items: center; padding: 16px; background: rgba(139, 92, 246, 0.05); border: 1px solid rgba(139, 92, 246, 0.15); border-radius: 12px; margin-bottom: 12px;">
+                <div>
+                    <div style="font-weight: 700; margin-bottom: 4px;">🔊 Sound Effects</div>
+                    <div style="font-size: 13px; color: rgba(255, 255, 255, 0.6);">Enable celebration sounds</div>
+                </div>
+                <label class="toggle-switch">
+                    <input type="checkbox" id="soundToggle" checked onchange="toggleSound()">
+                    <span class="toggle-slider"></span>
+                </label>
+            </div>
+
+            <!-- Change Name -->
+            <div style="padding: 16px; background: rgba(139, 92, 246, 0.05); border: 1px solid rgba(139, 92, 246, 0.15); border-radius: 12px; margin-bottom: 12px;">
+                <div style="font-weight: 700; margin-bottom: 8px;">👤 Change Name</div>
+                <input type="text" class="input-field" id="changeNameInput" placeholder="Your name" style="margin-bottom: 8px;">
+                <button class="add-btn" onclick="changeName()" style="padding: 10px;">Update Name</button>
+            </div>
+
+            <!-- Reset All Data -->
+            <div style="padding: 16px; background: rgba(239, 68, 68, 0.05); border: 1px solid rgba(239, 68, 68, 0.2); border-radius: 12px;">
+                <div style="font-weight: 700; margin-bottom: 4px; color: #EF4444;">⚠️ Reset All Data</div>
+                <div style="font-size: 13px; color: rgba(255, 255, 255, 0.6); margin-bottom: 12px;">This will erase everything permanently</div>
+                <button onclick="confirmResetAllData()" style="width: 100%; background: linear-gradient(135deg, #EF4444 0%, #DC2626 100%); border: none; border-radius: 10px; padding: 10px; color: white; font-size: 14px; font-weight: 600; cursor: pointer;">
+                    Reset All Data
+                </button>
+            </div>
+
+            <!-- App Info -->
+            <div style="margin-top: 20px; padding-top: 20px; border-top: 1px solid rgba(139, 92, 246, 0.2); text-align: center;">
+                <div style="font-size: 13px; color: rgba(255, 255, 255, 0.6); margin-bottom: 8px;">
+                    <strong style="color: #A78BFA;">Redeemed</strong> v1.0
+                </div>
+                <div style="font-size: 12px; color: rgba(255, 255, 255, 0.5);">
+                    © 2025 SansVarg Corporation
+                </div>
+                <a href="mailto:corporationsansvarg@gmail.com" style="display: inline-block; margin-top: 8px; font-size: 12px; color: #A78BFA; text-decoration: none;">
+                    Contact Support
+                </a>
+            </div>
+        </div>
+
+        <button class="modal-btn" onclick="closeSettings()">Close</button>
+    </div>
+</div>
+
+<!-- Welcome Modal - First Time -->
+<div class="modal active" id="welcomeModal" style="display: none;">
+    <div class="modal-content">
+        <div class="modal-icon">✝️</div>
+        <div class="modal-title">Welcome to Redeemed</div>
+        <div class="modal-message">Let's start your journey to freedom. What should I call you?</div>
+        <input type="text" class="input-field" id="userNameInput" placeholder="Your first name" style="margin-bottom: 20px;" maxlength="20">
+        <button class="modal-btn" onclick="saveName()">Start My Journey</button>
+    </div>
+</div>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+    // Bible Verses
+    const verses = [
+        { text: "I can do all things through Christ who strengthens me.", ref: "Philippians 4:13" },
+        { text: "No temptation has overtaken you except what is common to mankind. And God is faithful; he will not let you be tempted beyond what you can bear.", ref: "1 Corinthians 10:13" },
+        { text: "For God gave us a spirit not of fear but of power and love and self-control.", ref: "2 Timothy 1:7" },
+        { text: "Therefore, if anyone is in Christ, he is a new creation. The old has passed away; behold, the new has come.", ref: "2 Corinthians 5:17" },
+        { text: "Submit yourselves therefore to God. Resist the devil, and he will flee from you.", ref: "James 4:7" },
+        { text: "The Lord is my strength and my shield; my heart trusts in him, and he helps me.", ref: "Psalm 28:7" },
+        { text: "But he said to me, 'My grace is sufficient for you, for my power is made perfect in weakness.'", ref: "2 Corinthians 12:9" },
+        { text: "Be strong and courageous. Do not be afraid; do not be discouraged, for the Lord your God will be with you wherever you go.", ref: "Joshua 1:9" },
+        { text: "Create in me a pure heart, O God, and renew a steadfast spirit within me.", ref: "Psalm 51:10" },
+        { text: "He who began a good work in you will carry it on to completion.", ref: "Philippians 1:6" }
+    ];
+
+    // Panic Messages - YOU, YOUR AMBITIONS, GOD
+    const panicMessages = [
+        "Porn is a drug. Don't feed it.",
+        "Think about the man you want to become",
+        "Your brain is lying to you right now",
+        "This kills your ambition and drive",
+        "God created you for greatness",
+        "Your future depends on this choice",
+        "Would your future self be proud?",
+        "This steals your energy and focus",
+        "You're stronger than this lie",
+        "Your goals require self-control",
+        "God is with you in this moment",
+        "Champions are made right here",
+        "Think about your dreams and purpose",
+        "Your body is a temple. Protect it.",
+        "The life you want starts NOW",
+        "God believes in you",
+        "Every NO builds your character",
+        "Your destiny is bigger than this",
+        "This is spiritual warfare. Fight.",
+        "You were made for more"
+    ];
+
+    // App Data
+    let appData = {
+        userName: '',
+        startDate: null,
+        checklist: {},
+        reasons: [],
+        bestStreak: 0,
+        urgesResisted: 0,
+        urgesResitedToday: 0,
+        resetHistory: [],
+        triggers: [],
+        preventionPlan: [],
+        gratitudeEntries: [],
+        scriptureMemory: {},
+        darkMode: false,
+        dailyAffirmation: ''
+    };
+
+    // Initialize
+    function init() {
+        loadData();
+        checkFirstTime();
+        updateUI();
+        loadReasons();
+        loadNewVerse();
+        updateMilestones();
+        loadDailyQuoteAndAffirmation();
+        applyDarkMode();
+        updateTriggerStats();
+        loadPreventionPlan();
+        loadGratitudeToday();
+        
+        // Update time every minute
+        setInterval(updateUI, 60000);
+    }
+
+    // Check if first time user
+    function checkFirstTime() {
+        if (!appData.userName) {
+            document.getElementById('welcomeModal').style.display = 'flex';
+        }
+    }
+
+    // Save user name
+    function saveName() {
+        const name = document.getElementById('userNameInput').value.trim();
+        if (name) {
+            appData.userName = name;
+            appData.startDate = new Date().toISOString();
+            saveData();
+            document.getElementById('welcomeModal').style.display = 'none';
+            updateUI();
+            
+            // Welcome notification
+            setTimeout(() => {
+                const welcomeMessages = [
+                    `Welcome, ${name}! Your journey to freedom starts now. 🔥`,
+                    `${name}, God is with you on this journey. Let's do this! 💪`,
+                    `Ready to be transformed, ${name}? Your new life begins today! ✨`
+                ];
+                alert(welcomeMessages[Math.floor(Math.random() * welcomeMessages.length)]);
+            }, 300);
+        } else {
+            alert('Please enter your name to continue.');
+        }
+    }
+
+    // Prevent accidental refresh/close
+    window.addEventListener('beforeunload', function(e) {
+        if (appData.startDate) {
+            saveData();
+        }
+    });
+
+    // Save data periodically
+    setInterval(saveData, 30000); // Save every 30 seconds
+
+    // Load Data
+    function loadData() {
+        const saved = localStorage.getItem('overcomeAppData');
+        if (saved) {
+            appData = JSON.parse(saved);
+        }
+        if (!appData.startDate) {
+            appData.startDate = new Date().toISOString();
+            saveData();
+        }
+    }
+
+    // Save Data
+    function saveData() {
+        localStorage.setItem('overcomeAppData', JSON.stringify(appData));
+    }
+
+    // Update UI
+    function updateUI() {
+        const now = new Date();
+        const start = new Date(appData.startDate);
+        const diffMs = now - start;
+        const days = Math.floor(diffMs / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diffMs % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const minutes = Math.floor((diffMs % (1000 * 60 * 60)) / (1000 * 60));
+
+        // Update streak
+        document.getElementById('streakNumber').textContent = days;
+        document.getElementById('totalDays').textContent = days;
+
+        // Update best streak
+        if (days > appData.bestStreak) {
+            appData.bestStreak = days;
+            saveData();
+        }
+        document.getElementById('bestStreak').textContent = appData.bestStreak;
+
+        // Update time since
+        let timeText = '';
+        if (days > 0) {
+            timeText = `${days} day${days !== 1 ? 's' : ''}, ${hours} hour${hours !== 1 ? 's' : ''} clean`;
+        } else if (hours > 0) {
+            timeText = `${hours} hour${hours !== 1 ? 's' : ''}, ${minutes} minute${minutes !== 1 ? 's' : ''} clean`;
+        } else {
+            timeText = `${minutes} minute${minutes !== 1 ? 's' : ''} clean`;
+        }
+        document.getElementById('timeSince').textContent = timeText;
+
+        // Update checklist
+        const today = new Date().toDateString();
+        const savedDate = localStorage.getItem('checklistDate');
+        
+        if (savedDate !== today) {
+            appData.checklist = {};
+            localStorage.setItem('checklistDate', today);
+        }
+
+        let completed = 0;
+        document.querySelectorAll('.checklist-item').forEach(item => {
+            const match = item.getAttribute('onclick').match(/'([^']+)'/);
+            if (match) {
+                const id = match[1];
+                if (appData.checklist[id]) {
+                    item.classList.add('completed');
+                    completed++;
+                } else {
+                    item.classList.remove('completed');
+                }
+            }
+        });
+        
+        
+        // Update urge count if on progress page
+        updateUrgeCount();
+        
+        // Update greeting
+        if (appData.userName) {
+            const greetings = ['Keep fighting', 'Stay strong', 'You got this', 'Keep going', 'Stay focused'];
+            const greeting = greetings[Math.floor(Math.random() * greetings.length)];
+            document.getElementById('userGreeting').textContent = `${greeting}, ${appData.userName}`;
+        }
+        
+        // Check for donation reminder on milestones
+        checkDonationReminder(days);
+    }
+
+    // Toggle Checkbox
+    function toggleCheckbox(element, id) {
+        element.classList.toggle('completed');
+        appData.checklist[id] = element.classList.contains('completed');
+        saveData();
+        updateUI();
+    }
+
+    // Load New Verse
+    function loadNewVerse() {
+        const verse = verses[Math.floor(Math.random() * verses.length)];
+        document.getElementById('verseText').textContent = verse.text;
+        document.getElementById('verseRef').textContent = verse.ref;
+    }
+
+    // Panic Modal
+    function openPanicModal() {
+        const name = appData.userName ? `, ${appData.userName}` : '';
+        const messages = [
+            `${appData.userName || 'Listen'}, porn is a drug. Don't feed it.`,
+            `${appData.userName || 'Think'}, who do you want to become?`,
+            `Your brain is lying to you right now${name}`,
+            `This kills your ambition${name}`,
+            `${appData.userName || 'Remember'}, God created you for greatness`,
+            `Your future depends on this choice${name}`,
+            `Would your future self be proud${name}?`,
+            `This steals your energy and focus${name}`,
+            `You're stronger than this lie${name}`,
+            `Your goals require self-control${name}`,
+            `God is with you right now${name}`,
+            `Champions are made right here${name}`,
+            `Think about your dreams${name}`,
+            `Your body is a temple${name}. Protect it.`,
+            `The life you want starts NOW${name}`,
+            `${appData.userName || 'Know this'}, God believes in you`,
+            `Every NO builds your character${name}`,
+            `Your destiny is bigger than this${name}`,
+            `This is spiritual warfare${name}. Fight.`,
+            `You were made for more${name}`
+        ];
+        
+        const message = messages[Math.floor(Math.random() * messages.length)];
+        document.getElementById('panicMessage').textContent = message;
+        document.getElementById('panicModal').classList.add('active');
+    }
+
+    function closePanicModal() {
+        document.getElementById('panicModal').classList.remove('active');
+    }
+
+    // Breathing Exercise
+    let breathInterval = null;
+    let breathCount = 0;
+
+    // Anti-lust reflection messages - YOU, YOUR AMBITIONS, GOD
+    const reflectionMessages = [
+        "Porn is a drug that rewires your brain",
+        "Think about the man you want to become",
+        "Your brain is lying to you right now",
+        "God created you for greatness, not pixels",
+        "This steals your ambition and drive",
+        "Real success requires self-control",
+        "Would your future self be proud?",
+        "Your destiny is bigger than this",
+        "God sees you. He still believes in you.",
+        "This kills your motivation and dreams",
+        "You're building the person you'll be",
+        "God has a purpose for your life",
+        "This won't help you reach your goals",
+        "Your body is a temple of the Holy Spirit",
+        "Champions are made in moments like this",
+        "The life you want requires discipline",
+        "You were made for more than this",
+        "Every victory builds your character",
+        "God is fighting for you right now",
+        "Your ambitions die when lust wins"
+    ];
+
+    function startBreathing() {
+        closePanicModal();
+        document.getElementById('breathingModal').classList.add('active');
+        breathCount = 0;
+        runBreathCycle();
+    }
+
+    function runBreathCycle() {
+        const circle = document.getElementById('breathCircle');
+        const text = document.getElementById('breathText');
+        const counter = document.getElementById('breathCounter');
+        const reflection = document.getElementById('reflectionText');
+        
+        let phase = 0; // 0 = breathe in, 1 = hold, 2 = breathe out, 3 = hold
+        let cycleNum = 0;
+        
+        breathInterval = setInterval(() => {
+            breathCount++;
+            
+            if (phase === 0) {
+                text.textContent = 'Breathe In';
+                circle.className = 'breathing-circle breathe-in';
+                reflection.textContent = reflectionMessages[cycleNum % reflectionMessages.length];
+            } else if (phase === 1) {
+                text.textContent = 'Hold';
+                reflection.textContent = reflectionMessages[cycleNum % reflectionMessages.length];
+            } else if (phase === 2) {
+                text.textContent = 'Breathe Out';
+                circle.className = 'breathing-circle breathe-out';
+                reflection.textContent = reflectionMessages[(cycleNum + 10) % reflectionMessages.length];
+            } else if (phase === 3) {
+                text.textContent = 'Hold';
+                reflection.textContent = reflectionMessages[(cycleNum + 10) % reflectionMessages.length];
+                cycleNum++;
+            }
+            
+            counter.textContent = `Breath ${Math.ceil(breathCount / 4)} of 10`;
+            
+            phase = (phase + 1) % 4;
+            
+            if (breathCount >= 40) { // 10 full breath cycles
+                clearInterval(breathInterval);
+                text.textContent = 'Complete';
+                const name = appData.userName ? ` ${appData.userName}` : '';
+                reflection.textContent = `You chose freedom${name}. The urge is passing.`;
+                counter.textContent = 'Well done! You did the right thing.';
+            }
+        }, 4000);
+    }
+
+    function closeBreathing() {
+        clearInterval(breathInterval);
+        document.getElementById('breathingModal').classList.remove('active');
+        breathCount = 0;
+    }
+
+    // Reasons
+    function loadReasons() {
+        const container = document.getElementById('reasonsList');
+        container.innerHTML = '';
+        
+        if (appData.reasons.length === 0) {
+            container.innerHTML = '<div class="reason-item">Add your personal reasons for freedom. They\'ll be here when you need them most.</div>';
+        } else {
+            appData.reasons.forEach(reason => {
+                const div = document.createElement('div');
+                div.className = 'reason-item';
+                div.textContent = reason;
+                container.appendChild(div);
+            });
+        }
+    }
+
+    function addReason() {
+        const input = document.getElementById('reasonInput');
+        const reason = input.value.trim();
+        if (reason) {
+            appData.reasons.push(reason);
+            saveData();
+            loadReasons();
+            input.value = '';
+        }
+    }
+
+    // Navigation
+    function switchPage(page) {
+        document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+        document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+        
+        document.getElementById(page + 'Page').classList.add('active');
+        event.currentTarget.classList.add('active');
+    }
+
+    // Urge Logging
+    function logUrge() {
+        appData.urgesResisted++;
+        
+        // Check if today
+        const today = new Date().toDateString();
+        const savedDate = localStorage.getItem('urgeDate');
+        if (savedDate !== today) {
+            appData.urgesResitedToday = 0;
+            localStorage.setItem('urgeDate', today);
+        }
+        
+        appData.urgesResitedToday++;
+        saveData();
+        
+        document.getElementById('urgeCount').textContent = appData.urgesResitedToday;
+        
+        // Celebration effects
+        playSound('success');
+        if (appData.urgesResitedToday % 5 === 0) {
+            showConfetti();
+            playSound('celebration');
+        }
+        
+        // Show encouragement with name
+        const name = appData.userName ? ` ${appData.userName}` : '';
+        const encouragements = [
+            `💪 Victory${name}! That's another step toward freedom!`,
+            `🔥 Well done${name}! You resisted the urge!`,
+            `✨ Yes${name}! You're building strength!`,
+            `🎯 That's it${name}! Keep fighting!`,
+            `💯 Proud of you${name}! Another win!`
+        ];
+        alert(encouragements[Math.floor(Math.random() * encouragements.length)]);
+    }
+
+    // Update urge count
+    function updateUrgeCount() {
+        const today = new Date().toDateString();
+        const savedDate = localStorage.getItem('urgeDate');
+        if (savedDate !== today) {
+            appData.urgesResitedToday = 0;
+            localStorage.setItem('urgeDate', today);
+        }
+        const urgeCountEl = document.getElementById('urgeCount');
+        if (urgeCountEl) {
+            urgeCountEl.textContent = appData.urgesResitedToday;
+        }
+    }
+
+    // Update milestones with celebrations
+    function updateMilestones() {
+        const container = document.getElementById('milestonesList');
+        if (!container) return;
+        
+        const now = new Date();
+        const start = new Date(appData.startDate);
+        const days = Math.floor((now - start) / (1000 * 60 * 60 * 24));
+        
+        const milestones = [
+            { days: 1, text: '1 Day - The First Step', icon: '🌱' },
+            { days: 3, text: '3 Days - Breaking the Cycle', icon: '💪' },
+            { days: 7, text: '1 Week - One Week Strong!', icon: '⭐' },
+            { days: 14, text: '2 Weeks - Momentum Building', icon: '🚀' },
+            { days: 30, text: '1 Month - Major Milestone!', icon: '🏆' },
+            { days: 60, text: '2 Months - Brain Rewiring', icon: '🧠' },
+            { days: 90, text: '90 Days - Transformed Mind', icon: '👑' },
+            { days: 180, text: '6 Months - New Identity', icon: '✨' },
+            { days: 365, text: '1 Year - Complete Victory!', icon: '🎯' }
+        ];
+        
+        // Check for milestone just achieved
+        const lastChecked = parseInt(localStorage.getItem('lastMilestoneCheck') || '0');
+        milestones.forEach(milestone => {
+            if (days >= milestone.days && lastChecked < milestone.days) {
+                showConfetti();
+                playSound('celebration');
+                setTimeout(() => {
+                    alert(`🎉 MILESTONE REACHED!\n\n${milestone.text}\n\nKeep going ${appData.userName}!`);
+                }, 500);
+            }
+        });
+        localStorage.setItem('lastMilestoneCheck', days.toString());
+        
+        container.innerHTML = '';
+        milestones.forEach(milestone => {
+            const achieved = days >= milestone.days;
+            const div = document.createElement('div');
+            div.style.cssText = `
+                background: ${achieved ? 'rgba(34, 197, 94, 0.1)' : 'rgba(255, 255, 255, 0.03)'};
+                border: 1px solid ${achieved ? 'rgba(34, 197, 94, 0.3)' : 'rgba(255, 255, 255, 0.05)'};
+                border-radius: 14px;
+                padding: 16px;
+                margin-bottom: 10px;
+                display: flex;
+                align-items: center;
+                gap: 12px;
+                opacity: ${achieved ? '1' : '0.5'};
+            `;
+            div.innerHTML = `
+                <div style="font-size: 28px;">${milestone.icon}</div>
+                <div style="flex: 1;">
+                    <div style="font-size: 15px; font-weight: 600;">${milestone.text}</div>
+                    <div style="font-size: 13px; color: rgba(255, 255, 255, 0.6);">${milestone.days} days</div>
+                </div>
+                ${achieved ? '<div style="font-size: 24px;">✓</div>' : ''}
+            `;
+            container.appendChild(div);
+        });
+    }
+
+    // Scripture Blast
+    const scriptureBlastVerses = [
+        { text: "Flee from sexual immorality.", ref: "1 Corinthians 6:18" },
+        { text: "But I say, walk by the Spirit, and you will not gratify the desires of the flesh.", ref: "Galatians 5:16" },
+        { text: "Put to death therefore what is earthly in you: sexual immorality, impurity, passion, evil desire.", ref: "Colossians 3:5" },
+        { text: "For this is the will of God, your sanctification: that you abstain from sexual immorality.", ref: "1 Thessalonians 4:3" },
+        { text: "Blessed are the pure in heart, for they shall see God.", ref: "Matthew 5:8" },
+        { text: "Do you not know that your body is a temple of the Holy Spirit within you?", ref: "1 Corinthians 6:19" },
+        { text: "So flee youthful passions and pursue righteousness, faith, love, and peace.", ref: "2 Timothy 2:22" },
+        { text: "For the grace of God has appeared, bringing salvation for all people, training us to renounce ungodliness.", ref: "Titus 2:11-12" },
+        { text: "I have made a covenant with my eyes; how then could I gaze at a virgin?", ref: "Job 31:1" },
+        { text: "Let us walk properly as in the daytime, not in orgies and drunkenness, not in sexual immorality and sensuality.", ref: "Romans 13:13" }
+    ];
+
+    let currentScriptureIndex = 0;
+
+    function scriptureBlast() {
+        currentScriptureIndex = 0;
+        showScriptureBlast();
+        document.getElementById('scriptureBlastModal').classList.add('active');
+    }
+
+    function showScriptureBlast() {
+        const verse = scriptureBlastVerses[currentScriptureIndex];
+        document.getElementById('scriptureBlastText').textContent = verse.text;
+        document.getElementById('scriptureBlastRef').textContent = verse.ref;
+    }
+
+    function nextScripture() {
+        currentScriptureIndex = (currentScriptureIndex + 1) % scriptureBlastVerses.length;
+        showScriptureBlast();
+    }
+
+    function closeScriptureBlast() {
+        document.getElementById('scriptureBlastModal').classList.remove('active');
+    }
+
+    // Reset Streak
+    function confirmReset() {
+        document.getElementById('resetModal').classList.add('active');
+    }
+
+    function closeResetModal() {
+        document.getElementById('resetModal').classList.remove('active');
+        document.getElementById('resetReflection').value = '';
+    }
+
+    function executeReset() {
+        const reflection = document.getElementById('resetReflection').value.trim();
+        
+        // Save to history
+        const now = new Date();
+        const start = new Date(appData.startDate);
+        const daysSurvived = Math.floor((now - start) / (1000 * 60 * 60 * 24));
+        
+        appData.resetHistory.push({
+            date: now.toISOString(),
+            daysSurvived: daysSurvived,
+            reflection: reflection
+        });
+        
+        // Reset
+        appData.startDate = new Date().toISOString();
+        appData.checklist = {};
+        
+        saveData();
+        closeResetModal();
+        updateUI();
+        updateMilestones();
+        
+        const name = appData.userName ? ` ${appData.userName}` : '';
+        alert(`Your streak has been reset${name}. Remember: God's grace is sufficient. Get back up and keep fighting! 💪`);
+    }
+
+    // Initialize app
+    init();
+
+    // Daily Affirmations
+    const affirmations = [
+        "I am free. I am strong. I am redeemed.",
+        "God's power is greater than my temptation.",
+        "I choose freedom over temporary pleasure.",
+        "I am becoming the man God created me to be.",
+        "Today I walk in victory and self-control.",
+        "My identity is in Christ, not my past.",
+        "I am loved, forgiven, and empowered by God.",
+        "Every moment of discipline builds my future.",
+        "I have the strength to resist. I am not alone.",
+        "God is transforming me day by day."
+    ];
+
+    function loadDailyAffirmation() {
+        const today = new Date().toDateString();
+        const savedDate = localStorage.getItem('affirmationDate');
+        
+        if (savedDate !== today) {
+            const newAffirmation = affirmations[Math.floor(Math.random() * affirmations.length)];
+            appData.dailyAffirmation = newAffirmation;
+            localStorage.setItem('affirmationDate', today);
+            saveData();
+        }
+        
+        if (appData.dailyAffirmation) {
+            document.getElementById('dailyAffirmation').textContent = appData.dailyAffirmation;
+        }
+    }
+
+    // Dark Mode
+    function toggleDarkMode() {
+        appData.darkMode = !appData.darkMode;
+        saveData();
+        applyDarkMode();
+    }
+
+    function applyDarkMode() {
+        const body = document.body;
+        const btn = document.getElementById('darkModeBtn');
+        
+        if (appData.darkMode) {
+            body.style.background = '#FFFFFF';
+            body.style.color = '#000000';
+            btn.textContent = '☀️';
+            // Would need to update all styles - simplified for now
+        } else {
+            body.style.background = '#000000';
+            body.style.color = '#FFFFFF';
+            btn.textContent = '🌙';
+        }
+    }
+
+    // Trigger Tracker
+    function logTrigger() {
+        const select = document.getElementById('triggerSelect');
+        const trigger = select.value;
+        
+        if (trigger) {
+            appData.triggers.push({
+                type: trigger,
+                date: new Date().toISOString()
+            });
+            saveData();
+            select.value = '';
+            updateTriggerStats();
+            playSound('success');
+            alert(`✅ Trigger logged: ${trigger}. Understanding your triggers helps you prepare!`);
+        }
+    }
+
+    function updateTriggerStats() {
+        const stats = {};
+        appData.triggers.forEach(t => {
+            stats[t.type] = (stats[t.type] || 0) + 1;
+        });
+        
+        const sorted = Object.entries(stats).sort((a, b) => b[1] - a[1]);
+        const container = document.getElementById('triggerStats');
+        
+        if (sorted.length > 0) {
+            const top = sorted[0];
+            container.textContent = `Most common trigger: ${top[0]} (${top[1]} times)`;
+        } else {
+            container.textContent = 'No triggers logged yet';
+        }
+    }
+
+    // Prevention Plan
+    function addPreventionStep() {
+        const input = document.getElementById('preventionInput');
+        const step = input.value.trim();
+        
+        if (step) {
+            appData.preventionPlan.push(step);
+            saveData();
+            loadPreventionPlan();
+            input.value = '';
+            playSound('success');
+        }
+    }
+
+    function loadPreventionPlan() {
+        const container = document.getElementById('preventionList');
+        container.innerHTML = '';
+        
+        if (appData.preventionPlan.length === 0) {
+            container.innerHTML = '<div class="reason-item">Add action steps for when you\'re tempted</div>';
+        } else {
+            appData.preventionPlan.forEach((step, index) => {
+                const div = document.createElement('div');
+                div.className = 'reason-item';
+                div.innerHTML = `<strong>${index + 1}.</strong> ${step}`;
+                container.appendChild(div);
+            });
+        }
+    }
+
+    // Gratitude Journal
+    function addGratitude() {
+        const input = document.getElementById('gratitudeInput');
+        const gratitude = input.value.trim();
+        
+        if (gratitude) {
+            const today = new Date().toDateString();
+            appData.gratitudeEntries.push({
+                text: gratitude,
+                date: today
+            });
+            saveData();
+            loadGratitudeToday();
+            input.value = '';
+            playSound('success');
+        }
+    }
+
+    function loadGratitudeToday() {
+        const container = document.getElementById('gratitudeToday');
+        const today = new Date().toDateString();
+        const todayEntries = appData.gratitudeEntries.filter(e => e.date === today);
+        
+        container.innerHTML = '';
+        todayEntries.forEach((entry, index) => {
+            const div = document.createElement('div');
+            div.style.cssText = 'padding: 12px; background: rgba(139, 92, 246, 0.05); border-radius: 10px; margin-bottom: 8px; font-size: 14px;';
+            div.textContent = `${index + 1}. ${entry.text}`;
+            container.appendChild(div);
+        });
+        
+        if (todayEntries.length === 0) {
+            container.innerHTML = '<div style="font-size: 13px; color: rgba(255, 255, 255, 0.5); padding: 12px;">No gratitudes added today</div>';
+        }
+    }
+
+    // Scripture Memory Quiz
+    const memoryVerses = [
+        { text: "I can do all things through Christ who strengthens me.", ref: "Philippians 4:13", fill: "Christ" },
+        { text: "For God gave us a spirit not of fear but of power and love and self-control.", ref: "2 Timothy 1:7", fill: "self-control" },
+        { text: "Therefore, if anyone is in Christ, he is a new creation.", ref: "2 Corinthians 5:17", fill: "new creation" }
+    ];
+
+    function startScriptureQuiz() {
+        const verse = memoryVerses[Math.floor(Math.random() * memoryVerses.length)];
+        const answer = prompt(`Fill in the blank:\n\n"${verse.text.replace(verse.fill, '______')}"\n\n${verse.ref}`);
+        
+        if (answer && answer.toLowerCase() === verse.fill.toLowerCase()) {
+            showConfetti();
+            playSound('celebration');
+            alert('🎉 Correct! You\'re memorizing Scripture!');
+        } else if (answer) {
+            alert(`The answer was: "${verse.fill}". Keep practicing!`);
+        }
+    }
+
+    // Weekly Report
+    function generateWeeklyReport() {
+        const now = new Date();
+        const start = new Date(appData.startDate);
+        const days = Math.floor((now - start) / (1000 * 60 * 60 * 24));
+        
+        const report = `
+```
+
+📊 WEEKLY REPORT
+━━━━━━━━━━━━━━━━━━━━━
+
+👤 Warrior: ${appData.userName || ‘Anonymous’}
+🗓️ Report Date: ${now.toLocaleDateString()}
+
+🔥 STREAK STATS
+━━━━━━━━━━━━━━━━━━━━━
+• Current Streak: ${days} days
+• Best Streak: ${appData.bestStreak} days
+• Urges Resisted: ${appData.urgesResisted} total
+
+💪 VICTORIES
+━━━━━━━━━━━━━━━━━━━━━
+• Days Clean: ${days}
+• Triggers Logged: ${appData.triggers.length}
+• Gratitudes: ${appData.gratitudeEntries.length}
+
+📈 PROGRESS
+━━━━━━━━━━━━━━━━━━━━━
+${days >= 30 ? ‘✅ 30+ days milestone reached!’ : `⏳ ${30 - days} days until 30-day milestone`}
+
+🙏 Keep fighting! God is with you.
+
+━━━━━━━━━━━━━━━━━━━━━
+Generated by Redeemed App
+SansVarg Corporation
+`.trim();
+
+```
+        alert(report);
+        
+        if (confirm('Would you like to copy this report?')) {
+            navigator.clipboard.writeText(report).then(() => {
+                alert('✅ Report copied to clipboard!');
+            });
+        }
+    }
+
+    // Confetti Effect
+    function showConfetti() {
+        const duration = 3000;
+        const colors = ['#8B5CF6', '#A78BFA', '#FCD34D', '#FBBF24'];
+        
+        for (let i = 0; i < 50; i++) {
+            setTimeout(() => {
+                const confetti = document.createElement('div');
+                confetti.style.cssText = `
+                    position: fixed;
+                    width: 10px;
+                    height: 10px;
+                    background: ${colors[Math.floor(Math.random() * colors.length)]};
+                    top: -10px;
+                    left: ${Math.random() * 100}vw;
+                    opacity: 1;
+                    z-index: 10000;
+                    border-radius: 50%;
+                    pointer-events: none;
+                `;
+                document.body.appendChild(confetti);
+                
+                const fall = confetti.animate([
+                    { transform: 'translateY(0) rotate(0deg)', opacity: 1 },
+                    { transform: `translateY(100vh) rotate(${Math.random() * 360}deg)`, opacity: 0 }
+                ], {
+                    duration: duration,
+                    easing: 'cubic-bezier(0.25, 0.46, 0.45, 0.94)'
+                });
+                
+                fall.onfinish = () => confetti.remove();
+            }, i * 30);
+        }
+    }
+
+    // Motivational Quotes
+    const motivationalQuotes = [
+        { quote: "The greatest glory in living lies not in never falling, but in rising every time we fall.", author: "Nelson Mandela" },
+        { quote: "It does not matter how slowly you go as long as you do not stop.", author: "Confucius" },
+        { quote: "Success is not final, failure is not fatal: it is the courage to continue that counts.", author: "Winston Churchill" },
+        { quote: "Strength does not come from physical capacity. It comes from an indomitable will.", author: "Mahatma Gandhi" },
+        { quote: "The only person you are destined to become is the person you decide to be.", author: "Ralph Waldo Emerson" },
+        { quote: "Character is forged in the smallest of battles.", author: "Anonymous" },
+        { quote: "Discipline is choosing between what you want now and what you want most.", author: "Abraham Lincoln" },
+        { quote: "Fall seven times, stand up eight.", author: "Japanese Proverb" },
+        { quote: "The struggle you're in today is developing the strength you need tomorrow.", author: "Robert Tew" },
+        { quote: "Champions keep playing until they get it right.", author: "Billie Jean King" }
+    ];
+
+    // Daily Affirmations
+    const dailyAffirmations = [
+        "I am free. I am strong. I am victorious.",
+        "I choose freedom over fleeting pleasure.",
+        "God's strength flows through me today.",
+        "I am becoming the man I was created to be.",
+        "Every day, I am growing stronger.",
+        "I control my thoughts. They don't control me.",
+        "Today, I walk in victory.",
+        "I am worthy of a pure and free life.",
+        "My past does not define my future.",
+        "I have the power to overcome any temptation.",
+        "God is fighting for me, and I am winning.",
+        "I am redeemed and made new.",
+        "Discipline is my superpower.",
+        "I choose character over comfort.",
+        "My future is brighter than my past."
+    ];
+
+    // Load daily quote and affirmation
+    function loadDailyQuoteAndAffirmation() {
+        const today = new Date().toDateString();
+        const savedDate = localStorage.getItem('quoteDate');
+        
+        if (savedDate !== today) {
+            const quote = motivationalQuotes[Math.floor(Math.random() * motivationalQuotes.length)];
+            const affirmation = dailyAffirmations[Math.floor(Math.random() * dailyAffirmations.length)];
+            
+            localStorage.setItem('dailyQuote', JSON.stringify(quote));
+            localStorage.setItem('dailyAffirmation', affirmation);
+            localStorage.setItem('quoteDate', today);
+        }
+        
+        const savedQuote = JSON.parse(localStorage.getItem('dailyQuote') || '{}');
+        const savedAffirmation = localStorage.getItem('dailyAffirmation');
+        
+        const quoteEl = document.getElementById('dailyQuote');
+        const authorEl = document.getElementById('quoteAuthor');
+        const affirmationEl = document.getElementById('dailyAffirmation');
+        
+        if (savedQuote.quote && quoteEl && authorEl) {
+            quoteEl.textContent = `"${savedQuote.quote}"`;
+            authorEl.textContent = `- ${savedQuote.author}`;
+        }
+        
+        if (savedAffirmation && affirmationEl) {
+            affirmationEl.textContent = savedAffirmation;
+        }
+    }
+
+    // Share Progress
+    function shareProgress() {
+        const now = new Date();
+        const start = new Date(appData.startDate);
+        const days = Math.floor((now - start) / (1000 * 60 * 60 * 24));
+        
+        const shareText = `🔥 ${days} DAYS STRONG 🔥
+```
+
+I’m on a journey to freedom with Redeemed.
+
+${days >= 7 ? ‘✅ One week milestone!’ : ‘’}
+${days >= 30 ? ‘✅ One month milestone!’ : ‘’}
+${days >= 90 ? ‘✅ 90 days transformed!’ : ‘’}
+
+💪 Total urges resisted: ${appData.urgesResisted}
+🙏 God is with me every step.
+
+#Redeemed #Freedom #Victory`;
+
+```
+        if (navigator.share) {
+            navigator.share({
+                title: 'My Progress - Redeemed',
+                text: shareText
+            }).catch(() => {
+                copyToClipboard(shareText);
+            });
+        } else {
+            copyToClipboard(shareText);
+        }
+    }
+
+    function copyToClipboard(text) {
+        const textarea = document.createElement('textarea');
+        textarea.value = text;
+        document.body.appendChild(textarea);
+        textarea.select();
+        document.execCommand('copy');
+        document.body.removeChild(textarea);
+        
+        playSound('success');
+        alert('✅ Progress copied to clipboard! Share it wherever you want!');
+    }
+
+    // Sound Effects
+    function playSound(type) {
+        // Check if sound is enabled
+        if (appData.soundEnabled === false) return;
+        
+        try {
+            const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+            const oscillator = audioContext.createOscillator();
+            const gainNode = audioContext.createGain();
+            
+            oscillator.connect(gainNode);
+            gainNode.connect(audioContext.destination);
+            
+            if (type === 'success') {
+                oscillator.frequency.value = 800;
+                gainNode.gain.setValueAtTime(0.3, audioContext.currentTime);
+                gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.2);
+                oscillator.start(audioContext.currentTime);
+                oscillator.stop(audioContext.currentTime + 0.2);
+            } else if (type === 'celebration') {
+                [523, 659, 784].forEach((freq, i) => {
+                    setTimeout(() => {
+                        const osc = audioContext.createOscillator();
+                        const gain = audioContext.createGain();
+                        osc.connect(gain);
+                        gain.connect(audioContext.destination);
+                        osc.frequency.value = freq;
+                        gain.gain.setValueAtTime(0.3, audioContext.currentTime);
+                        gain.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.3);
+                        osc.start(audioContext.currentTime);
+                        osc.stop(audioContext.currentTime + 0.3);
+                    }, i * 100);
+                });
+            }
+        } catch (error) {
+            // Audio API not supported or blocked
+            console.log('Sound playback not available');
+        }
+    }
+
+    // Show floating donation badge after 30 seconds
+    setTimeout(() => {
+        const badge = document.getElementById('floatingDonation');
+        if (badge) {
+            badge.style.display = 'flex';
+            
+            // Auto-hide after 10 seconds
+            setTimeout(() => {
+                badge.style.display = 'none';
+            }, 10000);
+        }
+    }, 30000);
+
+    // Show donation reminder on milestones
+    function checkDonationReminder(days) {
+        if ([3, 7, 14, 30, 60, 90].includes(days)) {
+            setTimeout(() => {
+                if (confirm(`🎉 Congratulations on ${days} days! Would you like to support our mission to keep Redeemed free for everyone?`)) {
+                    showConfetti();
+                    playSound('celebration');
+                    window.open('https://paypal.me/sansvargscorp', '_blank');
+                }
+            }, 1000);
+        }
+    }
+
+    // Settings Functions
+    function openSettings() {
+        const modal = document.getElementById('settingsModal');
+        if (modal) {
+            modal.classList.add('active');
+            
+            // Set current values
+            const darkModeToggle = document.getElementById('darkModeToggle');
+            const soundToggle = document.getElementById('soundToggle');
+            const nameInput = document.getElementById('changeNameInput');
+            
+            if (darkModeToggle) darkModeToggle.checked = appData.darkMode || false;
+            if (soundToggle) soundToggle.checked = appData.soundEnabled !== false;
+            if (nameInput && appData.userName) nameInput.value = appData.userName;
+        }
+    }
+
+    function closeSettings() {
+        const modal = document.getElementById('settingsModal');
+        if (modal) {
+            modal.classList.remove('active');
+        }
+    }
+
+    function toggleDarkModeFromSettings() {
+        toggleDarkMode();
+    }
+
+    function toggleSound() {
+        const soundToggle = document.getElementById('soundToggle');
+        appData.soundEnabled = soundToggle ? soundToggle.checked : true;
+        saveData();
+        
+        if (appData.soundEnabled) {
+            playSound('success');
+        }
+    }
+
+    function changeName() {
+        const input = document.getElementById('changeNameInput');
+        const newName = input ? input.value.trim() : '';
+        
+        if (newName && newName !== appData.userName) {
+            appData.userName = newName;
+            saveData();
+            updateUI();
+            if (appData.soundEnabled) playSound('success');
+            alert(`✅ Name updated to ${newName}!`);
+        } else if (!newName) {
+            alert('Please enter a name.');
+        }
+    }
+
+    function confirmResetAllData() {
+        if (confirm('⚠️ WARNING: This will permanently delete ALL your data including your streak, progress, and settings. This cannot be undone!\n\nAre you absolutely sure?')) {
+            if (confirm('Last chance! This will delete EVERYTHING. Continue?')) {
+                localStorage.clear();
+                alert('All data has been reset. The app will now reload.');
+                window.location.reload();
+            }
+        }
+    }
+
+    // Initialize app
+    init();
+
+    // Global error handler (for debugging)
+    window.addEventListener('error', function(e) {
+        console.error('Error:', e.message, 'at', e.filename, 'line', e.lineno);
+    });
+</script>
+```
+
+</body>
+</html>
